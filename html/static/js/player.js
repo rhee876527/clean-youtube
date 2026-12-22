@@ -1180,7 +1180,7 @@ async function seekToTimestamp(time, href = null) {
     videoElement.currentTime = time;
 
     if (formatLoader.npa?.url) {
-        audioElement.src = formatLoader.npa.url;
+        audioElement.src = getActiveUrl(formatLoader.npa.url);
         audioElement.load();
         audioElement.currentTime = time;
         await waitForAudioThenPlay(videoElement, audioElement);
