@@ -1,0 +1,26 @@
+From 4644936dd1052c7c8466ce3046d05a99793ee7da Mon Sep 17 00:00:00 2001
+From: Martin Kibera <martin.kibera.n@gmail.com>
+Date: Tue, 22 Dec 2026 21:11:39 +0300
+Subject: [PATCH] preserve audio src for timestamp jumps when using proxy
+ playback
+
+---
+ html/static/js/player.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/html/static/js/player.js b/html/static/js/player.js
+index 3b2c6e2..7bf294d 100644
+--- a/html/static/js/player.js
++++ b/html/static/js/player.js
+@@ -1180,7 +1180,7 @@ async function seekToTimestamp(time, href = null) {
+     videoElement.currentTime = time;
+ 
+     if (formatLoader.npa?.url) {
+-        audioElement.src = formatLoader.npa.url;
++        audioElement.src = getActiveUrl(formatLoader.npa.url);
+         audioElement.load();
+         audioElement.currentTime = time;
+         await waitForAudioThenPlay(videoElement, audioElement);
+-- 
+2.56.1
+
